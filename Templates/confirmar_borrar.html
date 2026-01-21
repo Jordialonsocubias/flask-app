@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}Confirmar borrado{% endblock %}
+
+{% block content %}
+<h2>Confirmar borrado</h2>
+
+<p>
+¿Seguro que quieres borrar
+<strong>{{ producto[1] }}</strong>?
+</p>
+
+<a href="/borrar/{{ producto[0] }}">Sí, borrar</a> |
+<a href="/productos">Cancelar</a>
+{% endblock %}

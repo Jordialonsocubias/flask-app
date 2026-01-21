@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block title %}Nuevo producto{% endblock %}
+
+{% block content %}
+<h2>Añadir producto</h2>
+
+<form method="POST">
+    <label>Nombre:</label><br>
+    <input type="text" name="nombre" required><br><br>
+    <button type="submit">Guardar</button>
+</form>
+{% endblock %}

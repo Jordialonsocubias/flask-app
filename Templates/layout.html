@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mi Web{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Mini Web</h1>
+        <nav>
+            <a href="/">Inicio</a> |
+            <a href="/productos">Productos</a> |
+            <a href="/nuevo">Añadir</a> |
+            {% if session.get("usuario") %}
+                <a href="/logout">Salir ({{ session.get("usuario") }})</a>
+            {% else %}
+                <a href="/login">Login</a>
+            {% endif %}
+        </nav>
+        <hr>
+    </header>
+{% with mensajes = get_flashed_messages() %}
+    {% if mensajes %}
+        <ul>
+            {% for mensaje in mensajes %}
+                <li style="color: red;">{{ mensaje }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endwith %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

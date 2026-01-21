@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Productos{% endblock %}
+
+{% block content %}
+<h2>Lista de productos</h2>
+
+{% if productos %}
+    <ul>
+        {% for producto in productos %}
+            <li>
+                {{ producto[1] }}
+                —
+                <a href="/editar/{{ producto[0] }}">Editar</a>
+                |
+                <a href="/confirmar_borrar/{{ producto[0] }}">Borrar</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay productos.</p>
+{% endif %}
+{% endblock %}
